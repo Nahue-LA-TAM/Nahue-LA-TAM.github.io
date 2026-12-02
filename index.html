@@ -10,10 +10,10 @@
 /* VOICE work: a scientist's portfolio for industry hiring managers, precise and calm
    IDEA a scientific figure plate: panel letters, leader-line callouts, two inks
    PICTURE a large single-cell embedding (UMAP-style) of immune cells with labelled clusters
-   COLOUR white ground, ink #10131a, carmine #c1121f lead, prussian #0b4f8a support; night #0f1217
+   COLOUR white ground, ink #15111c, orchid #8e24aa lead, deep violet #4c1d95 support; night #120f17
    TYPE Literata display + Inter text
    LAYOUT laptop: name and intro top-left, plate fills right two-thirds; phone: name, plate, links */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e9ecf2);--mute:light-dark(#5a6070,#9aa3b5);--line:light-dark(#e2e5ec,#262c38);--red:light-dark(#c1121f,#ff6b74);--blue:light-dark(#0b4f8a,#6fb2ff);--wash:light-dark(#f3f6fa,#151a22);--panel:light-dark(#0b4f8a,#0c1a2c)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120f17);--ink:light-dark(#15111c,#ece8f2);--mute:light-dark(#625a70,#a59cb5);--line:light-dark(#e8e2f0,#2c2638);--red:light-dark(#8e24aa,#e08cff);--blue:light-dark(#4c1d95,#b9a3ff);--wash:light-dark(#f7f4fb,#17131f);--panel:light-dark(#3b1466,#1a1030)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -57,11 +57,11 @@ svg text{font:13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:va
 .card p{font-size:15px;color:var(--mute)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .tags span{font-size:14px;padding:4px 10px;border-radius:99px;background:var(--wash);border:1px solid var(--line)}
-.dark{background:var(--panel);color:#eef3fa}
-.dark p,.dark .sub{color:#c9d6e8}
+.dark{background:var(--panel);color:#f3eefa}
+.dark p,.dark .sub{color:#d9cceb}
 .res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:20px}
-.res article{border-top:2px solid #ff8f96;padding-top:16px}
-.res .k{font-size:14px;color:#ffb3b8;margin-bottom:6px}
+.res article{border-top:2px solid #d9a6ff;padding-top:16px}
+.res .k{font-size:14px;color:#e6c4ff;margin-bottom:6px}
 .res h3{color:#fff;margin-bottom:10px}
 .time{margin-top:24px}
 .axis,.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px;align-items:center}
