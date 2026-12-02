@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juan Nahuel Quiroz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a scientist's portfolio for industry hiring managers, precise and calm
+   IDEA a scientific figure plate: panel letters, leader-line callouts, two inks
+   PICTURE a large single-cell embedding (UMAP-style) of immune cells with labelled clusters
+   COLOUR white ground, ink #10131a, carmine #c1121f lead, prussian #0b4f8a support; night #0f1217
+   TYPE Literata display + Inter text
+   LAYOUT laptop: name and intro top-left, plate fills right two-thirds; phone: name, plate, links */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e9ecf2);--mute:light-dark(#5a6070,#9aa3b5);--line:light-dark(#e2e5ec,#262c38);--red:light-dark(#c1121f,#ff6b74);--blue:light-dark(#0b4f8a,#6fb2ff);--wash:light-dark(#f3f6fa,#151a22);--panel:light-dark(#0b4f8a,#0c1a2c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+h1,h2,h3{font-family:Literata,Georgia,serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,56px);font-weight:700}
+h2{font-size:clamp(28px,3.2vw,38px);font-weight:600;margin-bottom:12px}
+h3{font-size:20px;font-weight:600}
+p{margin:0 0 12px;max-width:66ch}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding:12px max(5vw,16px)}
+nav b{font-family:Literata,serif;font-size:18px;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:8px 0}
+nav a:hover{color:var(--red)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.role{font-size:19px;color:var(--mute);margin:14px 0 18px}
+.lead{font-size:17px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{border-color:var(--red);color:var(--red)}
+.btn.main:hover{color:#fff;filter:brightness(1.08)}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.open{display:inline-block;margin-top:18px;font-size:15px;color:var(--mute)}
+.open i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:1px}
+.plate{border:1px solid var(--line);border-radius:8px;background:var(--wash);padding:14px}
+.plate figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.fig{position:relative;min-height:420px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--wash);stroke-width:4px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;margin-top:clamp(28px,4vw,48px)}
+.facts strong{display:block;font-family:Literata,serif;font-size:clamp(28px,3vw,36px);line-height:1.1;color:var(--blue)}
+.facts span{font-size:14px;color:var(--mute)}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.card{border:1px solid var(--line);border-radius:8px;padding:20px}
+.card h3{margin-bottom:6px}
+.card p{font-size:15px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{font-size:14px;padding:4px 10px;border-radius:99px;background:var(--wash);border:1px solid var(--line)}
+.dark{background:var(--panel);color:#eef3fa}
+.dark p,.dark .sub{color:#c9d6e8}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:20px}
+.res article{border-top:2px solid #ff8f96;padding-top:16px}
+.res .k{font-size:14px;color:#ffb3b8;margin-bottom:6px}
+.res h3{color:#fff;margin-bottom:10px}
+.time{margin-top:24px}
+.axis,.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px;align-items:center}
+.axis .ticks{position:relative;height:22px;font-size:13px;color:var(--mute)}
+.axis .ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.row{padding:12px 0;border-top:1px solid var(--line)}
+.row .who b{display:block;font-size:15px}
+.row .who span{font-size:13px;color:var(--mute)}
+.track{position:relative;height:16px;background:var(--wash);border-radius:3px}
+.bar{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--blue)}
+.bar.now{background:var(--red)}
+.bar.teach{background:color-mix(in srgb,var(--blue) 45%,var(--bg))}
+.row .det{grid-column:2;font-size:14px;color:var(--mute);margin-top:4px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:14px}
+.key i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.cl{list-style:none;padding:0;margin:0}
+.cl li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cl li span{color:var(--mute);font-size:14px}
+.cl a,.cl code{overflow-wrap:anywhere}
+.copy{min-height:44px;padding:0 14px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer;margin-top:14px}
+footer{font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.res,.contact{grid-template-columns:minmax(0,1fr)}.axis,.row{grid-template-columns:minmax(0,1fr)}.axis .lab{display:none}.row .det{grid-column:1}.fig{min-height:340px}}
+@media(max-width:600px){nav .wrap a{font-size:14px}.cl li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:no-preference){.dot{animation:pop .6s ease-out both}@keyframes pop{from{opacity:0}to{opacity:1}}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>J. N. Quiroz</b><a href="#skills">Expertise</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></nav>
+
+<header class="band"><div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Juan Nahuel Quiroz, PhD</h1>
+      <p class="role">Immunologist &amp; bioinformatician · Research Associate, Johannes Gutenberg University Mainz</p>
+      <p class="lead">I study how macrophages and other immune cells change their gene programmes, function and metabolism, and I do both halves of the work: designing and running the experiments, then analysing the high-dimensional data they produce.</p>
+      <p class="lead">Single-cell and bulk sequencing, proteomics, flow cytometry and immunometabolism, from sample to figure.</p>
+      <div class="btns">
+        <a class="btn main" href="#contact">Get in touch</a>
+        <a class="btn" href="https://www.linkedin.com/in/juan-nahuel-quiroz-6bab111a5">LinkedIn</a>
+        <a class="btn" href="https://orcid.org/0000-0001-5622-7341">ORCID</a>
+        <a class="btn" href="https://github.com/Nahue-LA-TAM">GitHub</a>
+      </div>
+      <span class="open"><i></i>Open to industry roles · happy to relocate within Europe</span>
+    </div>
+    <figure class="plate" style="margin:0">
+      <div class="fig" id="umap" role="img" aria-label="Illustrative single-cell embedding of immune cell clusters"></div>
+      <figcaption>Illustration of the kind of single-cell analysis I do (UMAP of immune cell populations). Simulated points, not study data.</figcaption>
+    </figure>
+  </div>
+  <div class="facts">
+    <div><strong>9+ years</strong><span>in biomedical research since 2017</span></div>
+    <div><strong>6 omics</strong><span>bulk RNA-seq, scRNA-seq, ATAC-seq, CITE-seq, proteomics, metabolic profiling</span></div>
+    <div><strong>2 countries</strong><span>Argentina and Germany</span></div>
+    <div><strong>2 universities</strong><span>where I taught, incl. Advanced Bioinformatics</span></div>
+  </div>
+</div></header>
+
+<section class="band" id="skills"><div class="wrap">
+  <h2>Expertise</h2>
+  <p>Wet lab and dry lab in one person, so the questions asked of the data match how the samples were made.</p>
+  <div class="skills">
+    <div class="card">
+      <h3>Bioinformatics</h3>
+      <p>Analysis and interpretation of high-throughput, high-dimensional immunology datasets.</p>
+      <div class="tags"><span>Bulk RNA-seq</span><span>scRNA-seq</span><span>ATAC-seq</span><span>CITE-seq</span><span>Proteomics</span><span>MaxQuant</span><span>Perseus</span></div>
+    </div>
+    <div class="card">
+      <h3>Immunology &amp; cell biology</h3>
+      <p>In vitro and ex vivo assays with mouse and human-derived samples.</p>
+      <div class="tags"><span>Multiparametric flow cytometry</span><span>FACS</span><span>qPCR</span><span>Fluorescence microscopy</span><span>Click chemistry</span><span>Radioimmunoassay</span></div>
+    </div>
+    <div class="card">
+      <h3>Immunometabolism</h3>
+      <p>Measuring how immune cells use energy, and how that shapes what they do.</p>
+      <div class="tags"><span>Seahorse extracellular flux</span><span>SCENITH</span><span>Macrophage function</span><span>Post-translational modifications</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band dark" id="research"><div class="wrap">
+  <h2 style="color:#fff">Research</h2>
+  <p class="sub">Two questions about one cell type: what reprograms a macrophage, and what fine-tunes it.</p>
+  <div class="res">
+    <article>
+      <div class="k">PhD in Immunology · Universidad Nacional de Córdoba</div>
+      <h3>Wnt signalling and macrophages in <i>T. cruzi</i> infection</h3>
+      <p>My doctoral thesis examined how Wnt signalling pathways regulate the transcriptional, functional and metabolic profile of macrophages during infection with <i>Trypanosoma cruzi</i>, the parasite behind Chagas disease. Work in the Laboratory of Antigen-Presenting Cells combined bulk and single-cell sequencing with flow cytometry and Seahorse and SCENITH metabolic assays.</p>
+    </article>
+    <article>
+      <div class="k">Johannes Gutenberg University Mainz · 2024 – now</div>
+      <h3>S-palmitoylation and macrophage function</h3>
+      <p>As a PhD fellow and now research associate, I investigate how S-palmitoylation, a lipid modification of proteins, regulates macrophage function. I use click chemistry to label modified proteins and process proteomic datasets with MaxQuant and Perseus, alongside omics analysis, multiparametric flow cytometry and extracellular flux assays.</p>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <p>Research and teaching positions, drawn to scale.</p>
+  <div class="time">
+    <div class="axis"><span class="lab"></span><div class="ticks" id="ticks"></div></div>
+    <div id="rows"></div>
+  </div>
+  <div class="key"><span><i style="background:var(--red)"></i>Current</span><span><i style="background:var(--blue)"></i>Research</span><span><i style="background:color-mix(in srgb,var(--blue) 45%,var(--bg))"></i>Teaching (part-time)</span></div>
+</div></section>
+
+<section class="band" id="contact" style="background:var(--wash)"><div class="wrap">
+  <div class="contact">
+    <div>
+      <h2>Let's talk</h2>
+      <p>I'm looking for industry roles where immunology and data analysis meet: translational research, biomarker and omics analysis, or immunology R&amp;D. Based in Mainz and open to relocating within Europe.</p>
+      <a class="btn main" href="mailto:nahue563@gmail.com">Email me</a>
+    </div>
+    <div>
+      <ul class="cl">
+        <li><span>Email</span><code id="mail">nahue563@gmail.com</code></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/juan-nahuel-quiroz-6bab111a5">in/juan-nahuel-quiroz-6bab111a5</a></li>
+        <li><span>ORCID</span><a href="https://orcid.org/0000-0001-5622-7341">0000-0001-5622-7341</a></li>
+        <li><span>GitHub</span><a href="https://github.com/Nahue-LA-TAM">Nahue-LA-TAM</a></li>
+        <li><span>Location</span>Mainz, Germany</li>
+      </ul>
+      <button class="copy" id="cp" type="button">Copy email address</button>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-block:24px"><div class="wrap">© 2026 Juan Nahuel Quiroz · Immunology &amp; bioinformatics</div></footer>
+
+<script>
+{
+var jobs=[
+ {t:"Research Associate",o:"Johannes Gutenberg University Mainz",s:[2025,6],e:null,k:"now",d:"Wissenschaftlicher Mitarbeiter. Omics analysis, flow cytometry, extracellular flux, mouse and human samples."},
+ {t:"PhD Research Fellow",o:"Johannes Gutenberg University Mainz",s:[2024,5],e:[2025,5],k:"res",d:"S-palmitoylation in macrophages; proteomics with MaxQuant and Perseus; click chemistry."},
+ {t:"Principal Professor",o:"Universidad Católica de Córdoba",s:[2023,6],e:[2024,9],k:"teach",d:"Taught Advanced Bioinformatics."},
+ {t:"Assistant Professor",o:"Universidad Nacional de Córdoba",s:[2022,6],e:[2024,9],k:"teach",d:"Radioimmunoassay techniques and human pathology."},
+ {t:"Doctoral Student",o:"Universidad Nacional de Córdoba",s:[2021,1],e:[2026,10],k:"res",d:"Laboratory of Antigen-Presenting Cells. FACS, qPCR, microscopy, bulk and single-cell RNA-seq, ATAC-seq, CITE-seq, Seahorse, SCENITH."},
+ {t:"Research Fellow",o:"Universidad Nacional del Litoral",s:[2017,6],e:[2019,11],k:"res",d:"Molecular biology of the antioxidant defence system in liver tissue; animal handling and sample processing."}
+];
+var now=new Date();
+var A=2017, B=now.getFullYear()+(now.getMonth()+1)/12;
+var pos=function(y,m){return (y+(m-1)/12-A)/(B-A)*100;};
+var mn=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var fmt=function(p){return p?mn[p[1]-1]+" "+p[0]:"present";};
+var tk="";
+for(var y=A;y<=Math.floor(B);y++){if(window.innerWidth<520&&y%2)continue;tk+='<span style="left:'+pos(y,1)+'%">'+y+'</span>';}
+document.getElementById("ticks").innerHTML=tk;
+document.getElementById("rows").innerHTML=jobs.map(function(j){
+ var l=pos(j.s[0],j.s[1]); var r=j.e?pos(j.e[0],j.e[1]+1):100;
+ var cls=j.k==="now"?"now":j.k==="teach"?"teach":"";
+ return '<div class="row"><div class="who"><b>'+j.t+'</b><span>'+j.o+' · '+fmt(j.s)+' – '+fmt(j.e)+'</span></div><div class="track"><div class="bar '+cls+'" style="left:'+l+'%;width:'+Math.max(r-l,1.2)+'%"></div></div><div class="det">'+j.d+'</div></div>';
+}).join("");
+
+var cl=[
+ {n:"Macrophages",x:.30,y:.40,r:.13,c:"var(--red)",m:260},
+ {n:"Monocytes",x:.50,y:.24,r:.09,c:"color-mix(in srgb,var(--red) 55%,var(--wash))",m:150},
+ {n:"Dendritic cells",x:.70,y:.42,r:.07,c:"var(--blue)",m:100},
+ {n:"T cells",x:.62,y:.75,r:.10,c:"color-mix(in srgb,var(--blue) 60%,var(--wash))",m:180},
+ {n:"B cells",x:.30,y:.78,r:.07,c:"color-mix(in srgb,var(--blue) 35%,var(--wash))",m:110},
+ {n:"NK cells",x:.84,y:.68,r:.05,c:"color-mix(in srgb,var(--ink) 40%,var(--wash))",m:60}
+];
+var seed=7;var rnd=function(){seed=seed*16807%2147483647;return seed/2147483647;};
+var g=function(){var s=0;for(var i=0;i<4;i++)s+=rnd();return (s-2)/2;};
+var pts=cl.map(function(c){var a=[];for(var i=0;i<c.m;i++){var t=rnd()*6.283;a.push([g()*c.r*1.3+Math.cos(t)*c.r*.25,g()*c.r+Math.sin(t)*c.r*.2]);}return a;});
+var s=document.getElementById("umap");
+var draw=function(){
+ var W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ var L=40,T=16,R=16,Bm=34,w=W-L-R,h=H-T-Bm,rad=W<520?2.2:2.8;
+ var o='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">';
+ o+='<line x1="'+L+'" y1="'+(H-Bm)+'" x2="'+(L+70)+'" y2="'+(H-Bm)+'" stroke="var(--mute)" stroke-width="1.5"/><line x1="'+L+'" y1="'+(H-Bm)+'" x2="'+L+'" y2="'+(H-Bm-70)+'" stroke="var(--mute)" stroke-width="1.5"/>';
+ o+='<text x="'+L+'" y="'+(H-Bm+20)+'">UMAP 1</text><text x="'+(L-10)+'" y="'+(H-Bm-74)+'" text-anchor="start">UMAP 2</text>';
+ cl.forEach(function(c,i){o+='<g fill="'+c.c+'" fill-opacity=".78" class="dot" style="animation-delay:'+(i*.08)+'s">'+pts[i].map(function(p){return '<circle cx="'+(L+(c.x+p[0])*w).toFixed(1)+'" cy="'+(T+(c.y+p[1])*h).toFixed(1)+'" r="'+rad+'"/>';}).join("")+'</g>';});
+ cl.forEach(function(c){var cx=L+c.x*w,cy=T+(c.y-c.r*1.35)*h;var ty=Math.max(T+12,cy-14);var nm=(W<420&&c.n.length>10)?c.n.split(" ")[0]:c.n;
+  o+='<line x1="'+cx+'" y1="'+cy+'" x2="'+cx+'" y2="'+(ty+4)+'" stroke="var(--ink)" stroke-width="1"/><text x="'+cx+'" y="'+ty+'" text-anchor="middle" font-weight="600">'+nm+'</text>';});
+ s.innerHTML=o+"</svg>";
+};
+var ro=new ResizeObserver(draw);ro.observe(s);
+
+var btn=document.getElementById("cp");
+btn.addEventListener("click",function(){navigator.clipboard.writeText("nahue563@gmail.com").then(function(){btn.textContent="Copied";},function(){btn.textContent="Select the address above to copy";});setTimeout(function(){btn.textContent="Copy email address";},2500);});
+}
+</script>
+</body>
+</html>
