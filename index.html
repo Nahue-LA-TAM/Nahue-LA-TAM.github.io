@@ -59,10 +59,27 @@ svg text{font:13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:va
 .tags span{font-size:14px;padding:4px 10px;border-radius:99px;background:var(--wash);border:1px solid var(--line)}
 .dark{background:var(--panel);color:#f3eefa}
 .dark p,.dark .sub{color:#d9cceb}
-.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:20px}
-.res article{border-top:2px solid #d9a6ff;padding-top:16px}
-.res .k{font-size:14px;color:#e6c4ff;margin-bottom:6px}
-.res h3{color:#fff;margin-bottom:10px}
+.pubs{position:relative;margin-top:22px}
+.pubs .track-x{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 18px;scrollbar-width:none}
+.pubs .track-x::-webkit-scrollbar{display:none}
+.pub{flex:0 0 min(620px,88%);scroll-snap-align:start;display:flex;flex-direction:column;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-top:3px solid #d9a6ff;border-radius:8px;padding:22px 24px}
+.pub .k{font-size:14px;color:#e6c4ff;margin-bottom:8px}
+.pub .k b{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:#d9a6ff;color:#2a0f4a;margin-left:6px;vertical-align:1px}
+.pub h3{color:#fff;margin-bottom:12px;font-size:clamp(19px,2vw,22px)}
+.pub p{font-size:15px}
+.pub .me{border-left:2px solid #d9a6ff;padding-left:12px;margin-top:4px}
+.pub .me strong{color:#fff}
+.pub a.go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:6px;border:1.5px solid #d9a6ff;color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+.pub a.go:hover{background:#d9a6ff;color:#2a0f4a}
+.pubctl{display:flex;align-items:center;gap:12px;margin-top:6px}
+.pubctl button.arr{width:44px;height:44px;border-radius:50%;border:1.5px solid #d9a6ff;background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.pubctl button.arr:disabled{opacity:.35;cursor:default}
+.pubctl button.arr:not(:disabled):hover{background:#d9a6ff;color:#2a0f4a}
+.dots{display:flex;gap:8px;margin-left:6px}
+.dots button{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.3);cursor:pointer}
+.dots button[aria-current=true]{background:#d9a6ff;width:26px;border-radius:99px}
+.pubctl .count{margin-left:auto;font-size:14px;color:#d9cceb}
+.pubctl button:focus-visible,.pub a.go:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .time{margin-top:24px}
 .axis,.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px;align-items:center}
 .axis .ticks{position:relative;height:22px;font-size:13px;color:var(--mute)}
@@ -85,13 +102,13 @@ svg text{font:13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:va
 .copy{min-height:44px;padding:0 14px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer;margin-top:14px}
 footer{font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.res,.contact{grid-template-columns:minmax(0,1fr)}.axis,.row{grid-template-columns:minmax(0,1fr)}.axis .lab{display:none}.row .det{grid-column:1}.fig{min-height:340px}}
+@media(max-width:700px){.contact{grid-template-columns:minmax(0,1fr)}.axis,.row{grid-template-columns:minmax(0,1fr)}.axis .lab{display:none}.row .det{grid-column:1}.fig{min-height:340px}}
 @media(max-width:600px){nav .wrap a{font-size:14px}.cl li{grid-template-columns:minmax(0,1fr);gap:2px}}
 @media(prefers-reduced-motion:no-preference){.dot{animation:pop .6s ease-out both}@keyframes pop{from{opacity:0}to{opacity:1}}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b></b><a href="#skills">Expertise</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></nav>
+<nav><div class="wrap"><b></b><a href="#skills">Expertise</a><a href="#research">Publications</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></nav>
 
 <header class="band"><div class="wrap">
   <div class="hero">
@@ -144,19 +161,52 @@ footer{font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
 </div></section>
 
 <section class="band dark" id="research"><div class="wrap">
-  <h2 style="color:#fff">Research</h2>
-  <p class="sub">Two questions about one cell type: what reprograms a macrophage, and what fine-tunes it.</p>
-  <div class="res">
-    <article>
-      <div class="k">PhD in Immunology · Universidad Nacional de Córdoba</div>
-      <h3>Wnt signalling and macrophages in <i>T. cruzi</i> infection</h3>
-      <p>My doctoral thesis examined how Wnt signalling pathways regulate the transcriptional, functional and metabolic profile of macrophages during infection with <i>Trypanosoma cruzi</i>, the parasite behind Chagas disease. Work in the Laboratory of Antigen-Presenting Cells combined bulk and single-cell sequencing with flow cytometry and Seahorse and SCENITH metabolic assays.</p>
+  <h2 style="color:#fff">Publications</h2>
+  <p class="sub">Macrophages, dendritic cells, B and T cells in infection and inflammation: what I contributed to each study.</p>
+  <div class="pubs" aria-roledescription="carousel" aria-label="Publications">
+    <div class="track-x" id="pubtrack" tabindex="0">
+    <article class="pub" role="group" aria-roledescription="slide" aria-label="1 of 5">
+      <div class="k">European Journal of Immunology · 2025<b>First author</b></div>
+      <h3>TLR9-driven S-palmitoylation in dendritic cells reveals immune and metabolic protein targets</h3>
+      <p>We mapped which proteins in dendritic cells carry S-palmitoylation, a reversible lipid tag, and how that map is rewired when TLR9 senses microbial DNA. Many of the remodelled targets sit in immune and metabolic pathways, and we tested the role of the palmitoyl-transferase ZDHHC9 with knockout models.</p>
+      <p class="me"><strong>My contribution:</strong> Led the project: click-chemistry labelling with 17-ODYA, mass-spectrometry proteomics processed in MaxQuant and Perseus, transcriptomic analysis of mouse and human dendritic cells, and writing.</p>
+      <a class="go" href="https://pubmed.ncbi.nlm.nih.gov/40828036/" target="_blank" rel="noopener">Read on PubMed ↗</a>
     </article>
-    <article>
-      <div class="k">Johannes Gutenberg University Mainz · 2024 – now</div>
-      <h3>S-palmitoylation and macrophage function</h3>
-      <p>As a PhD fellow and now research associate, I investigate how S-palmitoylation, a lipid modification of proteins, regulates macrophage function. I use click chemistry to label modified proteins and process proteomic datasets with MaxQuant and Perseus, alongside omics analysis, multiparametric flow cytometry and extracellular flux assays.</p>
+    <article class="pub" role="group" aria-roledescription="slide" aria-label="2 of 5">
+      <div class="k">bioRxiv preprint · 2026<b>Co-author</b></div>
+      <h3>Distinct profiles and antibody production by splenic and lymph node antibody-secreting cells in <i>T. cruzi</i> infection</h3>
+      <p>Plasmablasts from the spleen and lymph nodes of <i>T. cruzi</i>-infected mice share the usual markers but differ in transcriptional programme, phenotype and antibody output. Splenic cells lean inflammatory and secrete more parasite-specific and autoreactive antibodies, showing how the local tissue shapes the humoral response.</p>
+      <p class="me"><strong>My contribution:</strong> Bioinformatic analysis of the transcriptomic data comparing B cells and plasmablasts across tissues.</p>
+      <a class="go" href="https://www.biorxiv.org/content/10.64898/2026.10.24.761360v1.full" target="_blank" rel="noopener">Read on bioRxiv ↗</a>
     </article>
+    <article class="pub" role="group" aria-roledescription="slide" aria-label="3 of 5">
+      <div class="k">Frontiers in Immunology · 2024<b>Co-author</b></div>
+      <h3>Altered tryptophan metabolism and plasma AhR agonists in inflammatory Chagas disease</h3>
+      <p>Comparing mouse strains with different AhR variants and plasma from patients with chronic Chagas disease, we linked weaker aryl hydrocarbon receptor activity and a shifted tryptophan metabolite profile to inflammatory heart disease, pointing to a non-invasive prognostic marker.</p>
+      <p class="me"><strong>My contribution:</strong> Metabolomic analysis of sera from patients with chronic Chagas disease using MetaboLite, alongside experimental work in the <i>T. cruzi</i> infection mouse models.</p>
+      <a class="go" href="https://pubmed.ncbi.nlm.nih.gov/38283348/" target="_blank" rel="noopener">Read on PubMed ↗</a>
+    </article>
+    <article class="pub" role="group" aria-roledescription="slide" aria-label="4 of 5">
+      <div class="k">Frontiers in Immunology · 2023<b>Co-author</b></div>
+      <h3>COVID-19 patients show more dysfunctional CD8<sup>lo</sup> T cells, linked to disease severity</h3>
+      <p>Flow cytometry of blood from hospitalised COVID-19 patients in Córdoba across two pandemic waves revealed a growing CD8<sup>lo</sup> T-cell subset with poor cytokine output. A CD8<sup>hi</sup>/CD8<sup>lo</sup> index improved patient stratification and outcome prediction.</p>
+      <p class="me"><strong>My contribution:</strong> Processing of patient blood samples and multiparametric flow cytometry within the ImmunoCovid-CBA consortium.</p>
+      <a class="go" href="https://pubmed.ncbi.nlm.nih.gov/37809093/" target="_blank" rel="noopener">Read on PubMed ↗</a>
+    </article>
+    <article class="pub" role="group" aria-roledescription="slide" aria-label="5 of 5">
+      <div class="k">Frontiers in Immunology · 2023<b>Co-author</b></div>
+      <h3>Cytokine and chemokine profiles of hospitalised COVID-19 patients in Argentina's first two waves</h3>
+      <p>We measured thirteen serum cytokines and chemokines in moderate and severe patients. Each wave had its own inflammatory signature, comorbidities did not explain mediator levels, and IL-6, C-reactive protein and platelet count separated fatal from discharged cases only in the first wave.</p>
+      <p class="me"><strong>My contribution:</strong> Sample processing and measurement of soluble mediators in patient sera within the ImmunoCovid-CBA consortium.</p>
+      <a class="go" href="https://pubmed.ncbi.nlm.nih.gov/36817433/" target="_blank" rel="noopener">Read on PubMed ↗</a>
+    </article>
+    </div>
+    <div class="pubctl">
+      <button class="arr" id="pubprev" type="button" aria-label="Previous publication">‹</button>
+      <button class="arr" id="pubnext" type="button" aria-label="Next publication">›</button>
+      <div class="dots" id="pubdots"></div>
+      <span class="count" id="pubcount"></span>
+    </div>
   </div>
 </div></section>
 
@@ -240,6 +290,15 @@ var draw=function(){
  s.innerHTML=o+"</svg>";
 };
 var ro=new ResizeObserver(draw);ro.observe(s);
+
+var tr=document.getElementById("pubtrack"),sl=tr.querySelectorAll(".pub"),dt=document.getElementById("pubdots"),pv=document.getElementById("pubprev"),nx=document.getElementById("pubnext"),ct=document.getElementById("pubcount"),cur=0;
+sl.forEach(function(_,i){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Go to publication "+(i+1));b.addEventListener("click",function(){go(i);});dt.appendChild(b);});
+var go=function(i){i=Math.max(0,Math.min(sl.length-1,i));tr.scrollTo({left:sl[i].offsetLeft-tr.offsetLeft,behavior:"smooth"});};
+var upd=function(){var x=tr.scrollLeft,best=0,bd=1e9;sl.forEach(function(e,i){var d=Math.abs(e.offsetLeft-tr.offsetLeft-x);if(d<bd){bd=d;best=i;}});if(tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)best=sl.length-1;cur=best;
+dt.querySelectorAll("button").forEach(function(b,i){b.setAttribute("aria-current",i===cur?"true":"false");});pv.disabled=cur===0;nx.disabled=cur===sl.length-1;ct.textContent=(cur+1)+" / "+sl.length;};
+pv.addEventListener("click",function(){go(cur-1);});nx.addEventListener("click",function(){go(cur+1);});
+tr.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){e.preventDefault();go(cur+1);}if(e.key==="ArrowLeft"){e.preventDefault();go(cur-1);}});
+var tm;tr.addEventListener("scroll",function(){clearTimeout(tm);tm=setTimeout(upd,60);});window.addEventListener("resize",upd);upd();
 
 var btn=document.getElementById("cp");
 btn.addEventListener("click",function(){navigator.clipboard.writeText("juan.nahuelq@gmail.com").then(function(){btn.textContent="Copied";},function(){btn.textContent="Select the address above to copy";});setTimeout(function(){btn.textContent="Copy email address";},2500);});
